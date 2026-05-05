@@ -1,0 +1,7 @@
+{
+  "name": "odev2400004730",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

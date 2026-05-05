@@ -1,0 +1,64 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>
+      Günlük Harcama Takibi
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-card>
+    <ion-input [(ngModel)]="yeni.ad" placeholder="Harcama adı"></ion-input>
+    <ion-input [(ngModel)]="yeni.tutar" type="number" placeholder="Tutar"></ion-input>
+
+    <ion-select [(ngModel)]="yeni.kategori" placeholder="Kategori">
+      <ion-select-option value="yemek">Yemek</ion-select-option>
+      <ion-select-option value="ulaşım">Ulaşım</ion-select-option>
+      <ion-select-option value="fatura">Fatura</ion-select-option>
+      <ion-select-option value="istek">İstek</ion-select-option>
+      <ion-select-option value="diğer">Diğer</ion-select-option>
+    </ion-select>
+
+    <ion-button expand="block" (click)="ekle()">Ekle</ion-button>
+  </ion-card>
+
+  <ion-card>
+    Toplam Harcama: {{toplamHarcama()}} TL
+  </ion-card>
+
+  <ion-list>
+
+    <ion-item-sliding *ngFor="let h of harcamalar; let i = index">
+
+      <ion-item 
+        [color]="h.kategori === 'yemek' ? 'warning' :
+                 h.kategori === 'ulaşım' ? 'primary' :
+                 h.kategori === 'fatura' ? 'tertiary' :
+                 h.kategori === 'istek' ? 'success' :
+                 'medium'">
+        {{ h.ad }} - {{ h.tutar }} TL
+
+        <ion-badge slot="end" [color]="h.kategori === 'yemek' ? 'warning' :
+                                       h.kategori === 'ulaşım' ? 'primary' :
+                                       h.kategori === 'fatura' ? 'tertiary' :
+                                       h.kategori === 'istek' ? 'success' :
+                                       'medium'">
+          {{h.kategori}} 
+        </ion-badge>
+
+      </ion-item>
+
+      <ion-item-options side="end">
+
+        <ion-item-option color="danger" (click)="sil(i)">
+          Sil
+        </ion-item-option>
+
+      </ion-item-options>
+
+    </ion-item-sliding>
+
+  </ion-list>
+
+</ion-content>
